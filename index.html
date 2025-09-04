@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пример HTML-файла с демонстрацией большого числа тегов">
+  <title>HTML — Пример со всеми основными тегами</title>
+  <base href="/">
+  <link rel="stylesheet" href="#" />
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; line-height: 1.5; margin: 20px; }
+    header, footer, nav, main, section, article, aside { display:block; padding:10px; border-radius:8px; }
+    header { background: #f0f8ff; }
+    nav { background: #fff8dc; }
+    aside { background: #f5f5f5; }
+    footer { background: #f0f0f0; }
+    .grid { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    table { border-collapse: collapse; width:100%; }
+    table, th, td { border: 1px solid #999; }
+    th, td { padding:6px; }
+    code { background:#eee; padding:2px 6px; border-radius:4px; }
+    pre { background:#222; color:#fff; padding:8px; overflow:auto; }
+  </style>
+  <script>
+    // Небольшой скрипт для демонстрации <script> и <template>
+    function toggleDemo(){
+      const el = document.getElementById('demo-state');
+      el.textContent = el.textContent === 'Включено' ? 'Выключено' : 'Включено';
+    }
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // вставляем шаблон из <template>
+      const tpl = document.getElementById('tpl');
+      const clone = tpl.content.cloneNode(true);
+      document.getElementById('tpl-target').appendChild(clone);
+    });
+  </script>
+</head>
+<body>
+  <!-- Комментарий: ниже — шапка -->
+  <header>
+    <h1>Демонстрация основных HTML-тегов</h1>
+    <p>Этот файл содержит примеры многих часто используемых тегов HTML.</p>
+  </header>
+
+  <nav aria-label="Главная навигация">
+    <ul>
+      <li><a href="#text">Текст</a></li>
+      <li><a href="#lists">Списки</a></li>
+      <li><a href="#table">Таблица</a></li>
+      <li><a href="#form">Форма</a></li>
+      <li><a href="#media">Медиа</a></li>
+      <li><a href="#semantic">Семантика</a></li>
+    </ul>
+  </nav>
+
+  <main class="grid">
+    <section id="text">
+      <article>
+        <h2>Текстовые элементы</h2>
+        <p>Параграф <strong>strong</strong> и <em>em</em>. Можно отметить <mark>выделенный текст</mark> и <small>мелкий текст</small>.</p>
+        <p>Инлайн: <b>жирный</b>, <i>курсив</i>, <u>подчёркнутый</u>, <s>зачёркнутый</s>, <sub>ниск.</sub>, <sup>верх.</sup></p>
+        <p>Фрагмент кода: <code>const x = 10;</code></p>
+        <pre><code>/* Преформатированный блок */
+function hello(){
+  console.log('Привет');
+}
+</code></pre>
+
+        <p>Цитата:</p>
+        <blockquote cite="https://example.com">Это пример блочной цитаты (&lt;blockquote&gt;).</blockquote>
+
+        <p>Время/дата: <time datetime="2025-09-05">5 сентября 2025</time></p>
+        <p>Краткая справка: <dfn title="HyperText Markup Language">HTML</dfn>, <abbr title="Example">ex.</abbr></p>
+
+        <h3>Теги для вывода и данных</h3>
+        <p>Переменная: <var>i</var>. Пример <samp>сигнатуры</samp>. Команда с клавиатуры: <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+
+      </article>
+
+      <article id="lists">
+        <h2>Списки</h2>
+        <h3>Ненумерованный</h3>
+        <ul>
+          <li>Пункт 1</li>
+          <li>Пункт 2
+            <ul>
+              <li>Вложенный A</li>
+              <li>Вложенный B</li>
+            </ul>
+          </li>
+          <li>Пункт 3</li>
+        </ul>
+
+        <h3>Нумерованный</h3>
+        <ol>
+          <li>Первый</li>
+          <li>Второй</li>
+        </ol>
+
+        <h3>Определения</h3>
+        <dl>
+          <dt>HTML</dt>
+          <dd>Язык разметки для веб-страниц.</dd>
+          <dt>CSS</dt>
+          <dd>Каскадные таблицы стилей.</dd>
+        </dl>
+      </article>
+
+      <article id="table">
+        <h2>Таблицы</h2>
+        <table>
+          <caption>Пример таблицы</caption>
+          <thead>
+            <tr><th>Имя</th><th>Возраст</th><th>Город</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Анна</td><td>28</td><td>Киев</td></tr>
+            <tr><td>Борис</td><td>35</td><td>Львов</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="3">Нижняя строка</td></tr>
+          </tfoot>
+        </table>
+      </article>
+
+      <article id="form">
+        <h2>Форма и элементы управления</h2>
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Контакт</legend>
+            <label for="name">Имя:</label>
+            <input id="name" name="name" type="text" placeholder="Ваше имя" required>
+            <br>
+            <label for="email">Email:</label>
+            <input id="email" name="email" type="email" placeholder="email@example.com">
+            <br>
+            <label for="bio">Биография:</label>
+            <textarea id="bio" name="bio" rows="3"></textarea>
+            <br>
+            <label>Пол:</label>
+            <label><input type="radio" name="gender" value="m"> Муж</label>
+            <label><input type="radio" name="gender" value="f"> Жен</label>
+            <br>
+            <label><input type="checkbox" name="subscribe"> Подписаться</label>
+            <br>
+            <label for="country">Страна</label>
+            <select id="country" name="country">
+              <option value="ua">Украина</option>
+              <option value="ru">Россия</option>
+              <option value="other">Другая</option>
+            </select>
+            <br>
+            <button type="submit">Отправить</button>
+            <button type="reset">Сброс</button>
+          </fieldset>
+        </form>
+      </article>
+
+      <article id="semantic">
+        <h2>Семантические элементы</h2>
+        <section>
+          <h3>Article / Section</h3>
+          <article>
+            <h4>Вложенная статья</h4>
+            <p>Текст в &lt;article&gt; — самостоятельный фрагмент.</p>
+          </article>
+        </section>
+
+        <aside>
+          <h4>Боковая информация (&lt;aside&gt;)</h4>
+          <p>Побочная заметка или реклама.</p>
+        </aside>
+
+      </article>
+    </section>
+
+    <aside id="media">
+      <h2>Мультимедиа и встраивания</h2>
+      <p>Изображение с атрибутом <code>alt</code>:</p>
+      <figure>
+        <img src="https://via.placeholder.com/300x150.png?text=Image" alt="Заглушка" width="300" height="150">
+        <figcaption>Пример &lt;figure&gt; + &lt;figcaption&gt;.</figcaption>
+      </figure>
+
+      <h3>Видео и аудио</h3>
+      <video controls width="300">
+        <source src="#" type="video/mp4">
+        Ваш браузер не поддерживает видео.
+      </video>
+      <audio controls>
+        <source src="#" type="audio/mpeg">
+        Ваш браузер не поддерживает аудио.
+      </audio>
+
+      <h3>Интерактивные теги</h3>
+      <details>
+        <summary>Нажмите, чтобы развернуть</summary>
+        <p>Контент внутри details — можно скрывать/показывать.</p>
+      </details>
+
+      <p>Прогресс и измеритель:</p>
+      <progress value="70" max="100">70%</progress>
+      <meter value="0.7">0.7</meter>
+
+      <h3>Встраивание</h3>
+      <p>iframe:</p>
+      <iframe src="about:blank" title="Пустой iframe" style="width:100%;height:120px;border:1px solid #ccc"></iframe>
+
+      <h3>SVG и canvas</h3>
+      <svg width="100" height="80" role="img" aria-label="пример svg">
+        <rect x="5" y="5" width="90" height="60" stroke="#333" fill="#fefbd8" />
+      </svg>
+      <canvas id="cv" width="200" height="80" style="border:1px solid #ccc"></canvas>
+      <script>
+        const c = document.getElementById('cv');
+        if(c && c.getContext){
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#add8e6';
+          ctx.fillRect(10,10,60,40);
+        }
+      </script>
+
+      <h3>Picture & source (адаптивные изображения)</h3>
+      <picture>
+        <source media="(min-width: 800px)" srcset="https://via.placeholder.com/600x200.png?text=Large">
+        <img src="https://via.placeholder.com/300x100.png?text=Small" alt="Адаптивное изображение">
+      </picture>
+
+      <h3>Embed / Object</h3>
+      <embed src="#" type="application/pdf" width="100%" height="120">
+      <object data="#" type="application/pdf" width="100%" height="120">PDF не доступен</object>
+
+      <h3>Microdata / data</h3>
+      <p>Тег &lt;data&gt;: <data value="42">42</data></p>
+
+      <h3>Template (шаблон)</h3>
+      <template id="tpl">
+        <p>Вставленный из шаблона: <strong>шаблонная строка</strong></p>
+      </template>
+      <div id="tpl-target"></div>
+
+      <h3>Нестандартные и устаревшие в демонстрационных целях</h3>
+      <p><small>Пример &lt;small&gt; и &lt;mark&gt;.</small></p>
+      <noscript>Если скрипты отключены, этот текст будет виден.</noscript>
+
+      <h3>Web components slot (демо)</h3>
+      <div>
+        <slot name="example">Контент слота</slot>
+      </div>
+
+      <h3>ARIA / accessibility</h3>
+      <p role="note">Пример блока с role="note" для вспомогательных технологий.</p>
+
+      <hr>
+      <p>Кнопка для примера <button onclick="toggleDemo()">Переключить</button>
+        <span id="demo-state">Выключено</span></p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>Контакты: <a href="mailto:info@example.com">info@example.com</a></p>
+    <address>
+      Адрес: ул. Примерная, 1<br>
+      Тел: <a href="tel:+380000000000">+38 (000) 000-00-00</a>
+    </address>
+  </footer>
+
+</body>
+</html>
